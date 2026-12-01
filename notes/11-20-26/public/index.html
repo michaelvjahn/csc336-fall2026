@@ -1,0 +1,30 @@
+<html>
+    <head></head>
+
+    <body>
+        Hello
+        <form id = "todoForm">
+            <input type = "text">
+            <input type="submit">
+        </form>
+        <script>
+            let todoForm = document.querySelector("#todoForm")
+            todorForm.addEventListener("submit", async (event)=>{
+
+                let dataToSendToServer = {
+
+                    
+                }
+
+                await fetch("/todo",{
+                    method: "POST",
+                    headers: {"Content-Type":"application/json"},
+                    body: Json.stringify(dataToSendToServer)
+                })
+            })
+        </script>
+
+    </body>
+
+    <script src = "script.js"></script>
+</html>
