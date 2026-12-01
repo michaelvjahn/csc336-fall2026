@@ -18,15 +18,22 @@ let category
 
 let amountRight = 0
 
+
+//Puts the Question and the 4 Buttons for its answers on the Front End
 function renderQuestion(){
-    questionTitle.innerHTML=questions[0].question
-    let answers = questions[0].incorrect_answers
-    answers.push(questions[0].correct_answer)
+    questionTitle.innerHTML=questions[-1].question
+    //Creates an array of the 4 possible answers
+    let answers = questions[-1].incorrect_answers
+    answers.push(questions[-1].correct_answer)
+
+    //Adds the 4 buttons
     answersDiv.replaceChildren()
     for (let i = 0; i <4;i++){
         let answerButton = document.createElement("button")
+        ///picks a random answer to make the value of the button
         let chosen = Math.floor(Math.random()*answers.length)
         answerButton.innerHTML=answers[chosen]
+        answerButton.classList.push("answerButton")
         let temp = []
         for (let j = 0; j<answers.length;j++){
             if (j!=chosen){
@@ -34,9 +41,10 @@ function renderQuestion(){
             }
         }
         answers = temp
+        //Handles what happens when you click on the button
         answerButton.addEventListener("click",(e)=>{
 
-            if (questions[0].correct_answer == answerButton.innerHTML){
+            if (questions[-1].correct_answer == answerButton.innerHTML){
                 console.log("correct")
                 amountRight+=1
             }
@@ -44,14 +52,11 @@ function renderQuestion(){
                 console.log("incorrect")
             }
             if (questions.length-1>0){
-                let temp2 = []
-                for (let j = 1; j<questions.length;j++){
-                    temp2.push(questions[j])
-                }
-                questions = temp2
+                questions.pop()
                 renderQuestion()
                 
             }
+            //Handles the game being done with questions
             else{
                 questions=[]
                 answersDiv.replaceChildren()
@@ -62,6 +67,7 @@ function renderQuestion(){
                 answersDiv.appendChild(userNameInput)
                 let submitButton = document.createElement("button")
                 submitButton.innerHTML="Submit Score"
+                //Handles what happens when you press submit
                 submitButton.addEventListener("click",async (event)=>{
                     if (userNameInput.value != "" && userNameInput.value!=null){
                         await fetch("/add/"+userNameInput.value+"/"+String(amountRight)+"/"+difficulty+"/"+category)
@@ -78,7 +84,10 @@ function renderQuestion(){
     }
 }
 
+
+//Gets the 10 questions from the api
 async function getQuestions(){
+    //Gets the response from the API
     let response
     if (categorySelect.value != "all"){
         response = await fetch("https://opentdb.com/api.php?amount=2&category="+categorySelect.value+"&difficulty="+difficultySelect.value+"&type=multiple");
@@ -86,48 +95,43 @@ async function getQuestions(){
     else{
         response = await fetch("https://opentdb.com/api.php?amount=2&difficulty="+difficultySelect.value+"&type=multiple")
     }
-    let test = await response.json()
-    questions=test.results
-    console.log(test.results[0])
+
+    questions = await response.json()
+    questions=questions.results
+    console.log(questions)
+    //Sets the category and difficulty that is submitted with score
     difficulty= difficultySelect.value
     category = categorySelect.value
-    currentQuestion=questions[0]
     resultsOutput.innerHTML=("Your Score: "+String(amountRight)+"/10")
     questionOutput.innerHTML=("Question 1 of 10")
     renderQuestion()
 }
 
-async function setupLeaderboard(){
-    let easyLeaders = await fetch("/leaders/easy")
-    easyLeaders=await easyLeaders.json()
-    easyLeaders=easyLeaders.leaders
-    let mediumLeaders = await fetch("/leaders/medium")
-    mediumLeaders=await mediumLeaders.json()
-    mediumLeaders=mediumLeaders.leaders
-    let hardLeaders = await fetch("/leaders/hard")
-    hardLeaders=await hardLeaders.json()
-    hardLeaders=hardLeaders.leaders
-    
-    
-    if (easyLeaders.length>0){
-        easyDiv.replaceChildren()
-        let leaderOutput = document.createElement("h3")
-        leaderOutput.innerHTML = (easyLeaders[0].name+": "+String(easyLeaders[0].score))
-        easyDiv.append(leaderOutput)
-    }
-    if (mediumLeaders.length>0){
-        mediumDiv.replaceChildren()
-        let leaderOutput = document.createElement("h3")
-        leaderOutput.innerHTML = (mediumLeaders[0].name+": "+String(mediumLeaders[0].score))
-        mediumDiv.append(leaderOutput)
-    }
-    if (hardLeaders.length>0){
-        hardDiv.replaceChildren()
-        let leaderOutput = document.createElement("h3")
-        leaderOutput.innerHTML = (hardLeaders[0].name+": "+String(hardLeaders[0].score))
-        hardDiv.append(leaderOutput)
-    }
+//Gets the leaders in a specific difficulty from mongo
+async function getLeaders(difficulty){
+    let leaders = await fetch("/leaders/"+difficulty)
+    leaders = await leaders.json()
+    leaders = leaders.leaders
+    return leaders
+}
 
+//Renders a list of leaders on a certain div
+function renderLeaders(leaders,div){
+    div.replaceChildren()
+    while (leaders.length>0){
+        let leaderOutput = document.createElement("h3")
+        leaderOutput.innerHTML = (leaders[0].name+": "+String(leaders[0].score))
+        leaders.shift()
+        div.append(leaderOutput)
+    }
+}
+
+
+async function setupLeaderboard(){
+    //Gets the leaders in the three difficultys from mongodb
+    renderLeaders(await getLeaders("easy"),easyDiv)
+    renderLeaders(await getLeaders("medium"),mediumDiv)
+    renderLeaders(await getLeaders("hard"),hardDiv)
 }
 
 setupLeaderboard()
