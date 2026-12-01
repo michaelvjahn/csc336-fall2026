@@ -1,38 +1,41 @@
 <html>
     <head>
         <script src="./script.js" defer></script>
+        <link rel="stylesheet" href="style.css">
     </head>
     <body>
-        <h1>Welcome To Michael's Beautiful Trivia</h1>
-        <div id = "selectDiv">
-            Select a Difficulty:
-            <select id="difficultySelect">
-                <option value="easy">Easy</option>
-                <option value="medium">Medium</option>
-                <option value="hard">Hard</option>
-            </select>
-            and Category:
-            <select id = "categorySelect">
-                <option value = "all">All</option>
-                <option value = "21">Sports</option>
-                <option value = "11">Movies</option>
-                <option value = "12">Music</option>
-                <option value = "12">Video Games</option>
-            </select>
-            <button id = "questionsButton" onclick="getQuestions()">Generate Questions</button>
-        </div>
-        <h3 id = resultsOutput>Your Score: 0/0</h3>
-        <h3 id = questionOutput>Question 0 of 0</h3>
-        <div id = "questionsDiv">
-            <h2 id = "questionTitle"></h2>
-            <div id = "answersDiv"></div>
+        <div id = "mainDiv">
+            <h1>Welcome To Michael's Beautiful Trivia</h1>
+            <div id = "selectDiv">
+                Select a Difficulty:
+                <select id="difficultySelect">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+                and Category:
+                <select id = "categorySelect">
+                    <option value = "all">All</option>
+                    <option value = "21">Sports</option>
+                    <option value = "11">Movies</option>
+                    <option value = "12">Music</option>
+                    <option value = "12">Video Games</option>
+                </select>
+                <button id = "questionsButton" onclick="getQuestions()">Generate Questions</button>
+            </div>
+            <h3 id = resultsOutput>Your Score: 0/0</h3>
+            <h3 id = questionOutput>Question 0 of 0</h3>
+            <div id = "questionsDiv">
+                <h2 id = "questionTitle"></h2>
+                <div id = "answersDiv"></div>
+            </div>
         </div>
         <div id = "leaderboardDiv">
-            <h2>Easy Leader</h2>
+            <h2>Easy Mode Leaders:</h2>
             <div id = "easyDiv"></div>
-            <h2>Medium Leader</h2>
+            <h2>Medium Mode Leaders:</h2>
             <div id = "mediumDiv"></div>
-            <h2>Hard Leader</h2>
+            <h2>Hard Mode Leaders:</h2>
             <div id = "hardDiv"></div>
         </div>
     </body>

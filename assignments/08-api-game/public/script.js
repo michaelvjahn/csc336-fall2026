@@ -21,10 +21,10 @@ let amountRight = 0
 
 //Puts the Question and the 4 Buttons for its answers on the Front End
 function renderQuestion(){
-    questionTitle.innerHTML=questions[-1].question
+    questionTitle.innerHTML=questions[0].question
     //Creates an array of the 4 possible answers
-    let answers = questions[-1].incorrect_answers
-    answers.push(questions[-1].correct_answer)
+    let answers = questions[0].incorrect_answers
+    answers.push(questions[0].correct_answer)
 
     //Adds the 4 buttons
     answersDiv.replaceChildren()
@@ -33,7 +33,7 @@ function renderQuestion(){
         ///picks a random answer to make the value of the button
         let chosen = Math.floor(Math.random()*answers.length)
         answerButton.innerHTML=answers[chosen]
-        answerButton.classList.push("answerButton")
+        answerButton.classList.add("answerButton")
         let temp = []
         for (let j = 0; j<answers.length;j++){
             if (j!=chosen){
@@ -44,7 +44,7 @@ function renderQuestion(){
         //Handles what happens when you click on the button
         answerButton.addEventListener("click",(e)=>{
 
-            if (questions[-1].correct_answer == answerButton.innerHTML){
+            if (questions[0].correct_answer == answerButton.innerHTML){
                 console.log("correct")
                 amountRight+=1
             }
@@ -52,8 +52,9 @@ function renderQuestion(){
                 console.log("incorrect")
             }
             if (questions.length-1>0){
-                questions.pop()
+                questions.shift()
                 renderQuestion()
+                questionOutput.innerHTML=("Question "+String(10-questions.length+1)+" of 10")
                 
             }
             //Handles the game being done with questions
@@ -78,7 +79,7 @@ function renderQuestion(){
                 answersDiv.appendChild(submitButton)
             }
             resultsOutput.innerHTML=("Your Score: "+String(amountRight)+"/10")
-            questionOutput.innerHTML=("Question "+String(10-questions.length)+" of 10")
+            
         })
         answersDiv.appendChild(answerButton)
     }
@@ -90,10 +91,10 @@ async function getQuestions(){
     //Gets the response from the API
     let response
     if (categorySelect.value != "all"){
-        response = await fetch("https://opentdb.com/api.php?amount=2&category="+categorySelect.value+"&difficulty="+difficultySelect.value+"&type=multiple");
+        response = await fetch("https://opentdb.com/api.php?amount=10&category="+categorySelect.value+"&difficulty="+difficultySelect.value+"&type=multiple");
     }
     else{
-        response = await fetch("https://opentdb.com/api.php?amount=2&difficulty="+difficultySelect.value+"&type=multiple")
+        response = await fetch("https://opentdb.com/api.php?amount=10&difficulty="+difficultySelect.value+"&type=multiple")
     }
 
     questions = await response.json()
@@ -118,11 +119,13 @@ async function getLeaders(difficulty){
 //Renders a list of leaders on a certain div
 function renderLeaders(leaders,div){
     div.replaceChildren()
-    while (leaders.length>0){
+    ran = 0
+    while (leaders.length>0 && ran <5){
         let leaderOutput = document.createElement("h3")
-        leaderOutput.innerHTML = (leaders[0].name+": "+String(leaders[0].score))
+        leaderOutput.innerHTML = (String(ran+1)+". " +leaders[0].name+": "+String(leaders[0].score))
         leaders.shift()
         div.append(leaderOutput)
+        ran+=1
     }
 }
 
