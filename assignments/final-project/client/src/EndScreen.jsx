@@ -1,6 +1,8 @@
 import { useNavigate } from 'react-router';
 
-function EndScreen(win,enemy){
+import './EndScreen.css'
+
+function EndScreen(win){
     const navigate = useNavigate();
 
     const handleClick = () => {
@@ -8,7 +10,7 @@ function EndScreen(win,enemy){
     };
     let text = ""
     let text2 = ""
-    if (win){
+    if (win==true){
         text = ("Congratulations, you defeated the enemy!")
         text2 = "If you would like to play again, click here"
     }
@@ -22,7 +24,7 @@ function EndScreen(win,enemy){
             <div>
                 <h1>{text}</h1>
                 <h2>{text2}</h2>
-                <button onClick={handleClick}></button>
+                <button onClick={handleClick} className = "againButton">Play Again</button>
             </div>
         </>
     )
