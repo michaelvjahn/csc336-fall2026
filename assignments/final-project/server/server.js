@@ -22,6 +22,10 @@ app.get("/enemy/:name", async (req,res) =>{
     res.json(enemy)
 })
 
+app.get("/{*splat}", (req, res) => {
+    res.sendFile("index.html", { root: "public" });
+});
+
 console.log("Server running on: http://localhost:3000/")
 
 app.listen(3000)
