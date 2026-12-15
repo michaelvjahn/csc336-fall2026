@@ -15,13 +15,14 @@ await client.connect();
 const database = client.db("goblinFightDB");
 const enemies = database.collection("Enemies")
 
-
+//Gets an emey with a given name from the mongodb
 app.get("/enemy/:name", async (req,res) =>{
     let enemy = await enemies.findOne({name:req.params.name})
     
     res.json(enemy)
 })
 
+//Helps the router
 app.get("/{*splat}", (req, res) => {
     res.sendFile("index.html", { root: "public" });
 });

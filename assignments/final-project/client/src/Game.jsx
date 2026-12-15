@@ -19,6 +19,7 @@ class Enemy{
     this.health = health;
     this.attacks = attacks;
     this.currentHealth = health;
+    console.log('./images/'+name+'Sprite.png')
     this.sprites={
       Default:('./images/'+name+'Sprite.png'),
       Attack1:('./images/'+name+attacks[0].name+'Sprite.png'),

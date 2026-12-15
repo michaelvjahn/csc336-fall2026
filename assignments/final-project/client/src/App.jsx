@@ -6,7 +6,7 @@ import Game from './Game.jsx'
 import EndScreen from './EndScreen.jsx'
 
 
-
+//The component for app
 function App() {
   return (
     <>
